@@ -22,7 +22,7 @@ public:
     {
         MiniIot_LOG_LN("[MQTT] 收到消息：\n主题: " + topicStr + "\n内容：" + msg);
 
-        DynamicJsonDocument JSON_Buffer(msg.length() + 20);
+        JsonDocument JSON_Buffer;
         DeserializationError error = deserializeJson(JSON_Buffer, msg);
         if (error)
         {
@@ -31,7 +31,7 @@ public:
         }
 
         JsonObject msgData = JSON_Buffer.as<JsonObject>();
-        if (!msgData.containsKey("id") || !msgData.containsKey("version") || !msgData.containsKey("method") || !msgData.containsKey("params"))
+        if (msgData["id"].isNull() || msgData["version"].isNull() || msgData["method"].isNull() || msgData["params"].isNull())
         {
             MiniIot_LOG_LN(F("[MQTT] JSON缺少必要字段"));
             return;

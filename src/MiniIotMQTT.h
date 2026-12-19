@@ -43,7 +43,7 @@ private:
         MiniIot_LOG(F("[MQTT] "));
         MiniIot_LOG_LN(html);
 
-        DynamicJsonDocument JSON_Buffer(html.length() + 20);
+        JsonDocument JSON_Buffer;
         if (deserializeJson(JSON_Buffer, html))
         {
             MiniIot_LOG_LN(F("[MQTT] 时间解析错误"));
@@ -51,7 +51,7 @@ private:
         }
 
         JsonObject jsonData = JSON_Buffer.as<JsonObject>();
-        if (!jsonData.containsKey("date_time") || !jsonData.containsKey("rand"))
+        if (jsonData["date_time"].isNull() || jsonData["rand"].isNull())
         {
             MiniIot_LOG_LN(F("[MQTT] 时间解析错误，JSON缺少必要字段"));
             return false;

@@ -1,7 +1,7 @@
 #pragma once
 
 // MiniIot库文件版本
-#define MiniIot_VERSION "miniiot_v2.4.0_251212"
+#define MiniIot_VERSION "miniiot_v2.4.1_261219"
 
 #ifndef APP_VERSION
     #define APP_VERSION "0.0.1"
@@ -46,6 +46,9 @@
 =======v2.4.0_251212=======
 -   修复：修复上报char*类型数据异常的问题。
 -   新增：增加多个函数用于适配外部连接（如AT 4G模块），详见AT示例程序。
+
+=======v2.4.1_261219=======
+-   修复：修改ArduinoJson已弃用写法。
 */
 
 #if defined(FREERTOS_PORT) || defined(configUSE_PREEMPTION) || defined(FREERTOS)

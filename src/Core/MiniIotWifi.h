@@ -79,7 +79,7 @@ private:
             }
         }
 
-        DynamicJsonDocument JSON_Buffer(this->jsonData.length() + 20);
+        JsonDocument  JSON_Buffer;
         if (deserializeJson(JSON_Buffer, this->jsonData) != DeserializationError::Ok)
         {
             MiniIot_LOG_LN(F("[WIFI] 配置解析JSON错误"));
