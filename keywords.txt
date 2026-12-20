@@ -1,0 +1,92 @@
+#######################################
+# Syntax Coloring Map For MiniIot v3
+#######################################
+
+#######################################
+# Datatypes (KEYWORD1)
+#######################################
+
+MiniIotClass	KEYWORD1
+MiniIotNetwork	KEYWORD1
+MiniIotTransport	KEYWORD1
+MiniIotWifi	KEYWORD1
+MiniIotEthernet	KEYWORD1
+MiniIotMqttTransport	KEYWORD1
+MiniIotPort	KEYWORD1
+MiniIotFs	KEYWORD1
+MiniIotUtils	KEYWORD1
+MiniIotMessage	KEYWORD1
+MiniIotOTA	KEYWORD1
+MiniIotAP	KEYWORD1
+MiniIotAdminWebServer	KEYWORD1
+
+#######################################
+# Methods and Functions (KEYWORD2)
+#######################################
+
+begin	KEYWORD2
+loop	KEYWORD2
+delay	KEYWORD2
+running	KEYWORD2
+attach	KEYWORD2
+attachDataPushService	KEYWORD2
+deregisterDataPushService	KEYWORD2
+dataPull	KEYWORD2
+propertyPost	KEYWORD2
+propertyPostRaw	KEYWORD2
+eventPost	KEYWORD2
+disconnect	KEYWORD2
+RESET	KEYWORD2
+getSystemInfo	KEYWORD2
+setNetwork	KEYWORD2
+setTransport	KEYWORD2
+connect	KEYWORD2
+connected	KEYWORD2
+isConnected	KEYWORD2
+macAddress	KEYWORD2
+stream	KEYWORD2
+publish	KEYWORD2
+delayMs	KEYWORD2
+restart	KEYWORD2
+yield	KEYWORD2
+wifiNetwork	KEYWORD2
+ethernetNetwork	KEYWORD2
+mqttTransport	KEYWORD2
+
+#######################################
+# Constants (LITERAL1)
+#######################################
+
+MiniIot_ENABLE_WIFI	LITERAL1
+MiniIot_ENABLE_ETHERNET	LITERAL1
+MiniIot_ENABLE_MQTT	LITERAL1
+MiniIot_ENABLE_FS	LITERAL1
+MiniIot_ENABLE_ADMIN	LITERAL1
+MiniIot_ENABLE_OTA	LITERAL1
+MiniIot_ENABLE_AP	LITERAL1
+MiniIot_RTOS	LITERAL1
+MiniIot_NET_WIFI	LITERAL1
+MiniIot_NET_ETHERNET	LITERAL1
+MiniIot_NET_CUSTOM	LITERAL1
+MiniIot_NETWORK_DEFAULT	LITERAL1
+MiniIot_WORK_STATE_INIT	LITERAL1
+MiniIot_WORK_STATE_NETWORK_CONNECTING	LITERAL1
+MiniIot_WORK_STATE_SERVER_CONNECTING	LITERAL1
+MiniIot_WORK_STATE_WORKING	LITERAL1
+MiniIot_WORK_STATE_SERVER_ERROR	LITERAL1
+MiniIot_WORK_STATE_NETWORK_ERROR	LITERAL1
+MiniIot_NET_NONE	LITERAL1
+MiniIot_FORCE_RTOS	LITERAL1
+MiniIot_FORCE_BAREMETAL	LITERAL1
+MiniIot_DEBUG	LITERAL1
+MiniIot_DEBUG_SERIAL	LITERAL1
+MiniIot_MQTT_HOST_AS_IP	LITERAL1
+MiniIot_MQTT_KEEPALIVE	LITERAL1
+MiniIot_MQTT_SALT	LITERAL1
+MiniIot_WIFI_DEFAULT_SSID	LITERAL1
+MiniIot_WIFI_DEFAULT_PASSWORD	LITERAL1
+MiniIot_APP_VERSION	LITERAL1
+MiniIot_ETH_RESET_PIN	LITERAL1
+MiniIot_ADMIN_PORT	LITERAL1
+MiniIot_MQTT_HOST	LITERAL1
+MiniIot_HTTP_HOST	LITERAL1
