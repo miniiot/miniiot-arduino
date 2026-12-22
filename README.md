@@ -44,6 +44,13 @@ MiniIot.propertyPost(doc.as<JsonObject>());
 
 
 
+## 更新日志
+```
+v3.0.1_261222
+1.优化依赖声明（兼容PlatformIO）。
+2.stm32默认启用rtos与w5500。
+```
+
 
 
 ## 目录结构
@@ -120,8 +127,10 @@ MiniIot.begin(pid, secret, nullptr, &myTransport);
 
 ### 5. 兼容裸机与 FreeRTOS
 
-- 统一以 `MiniIot_RTOS`（0/1）判断环境；自动识别 ESP32、ESP8266 RTOS、
-  STM32duino FreeRTOS，也支持 `MiniIot_RTOS 1/0` 强制指定。
+- 统一以 `MiniIot_RTOS`（0/1）判断环境；ESP32、STM32 默认 1（FreeRTOS），
+  ESP8266 默认 0（裸机），也可用 `MiniIot_RTOS 1/0` 强制指定。
+- STM32 默认开启 W5500 + FreeRTOS。STM32 裸机工程必须显式定义
+  `MiniIot_FORCE_BAREMETAL 1`（没有 `__has_include` 自动降级，缺 FreeRTOS 库会直接编译失败）。
 - 所有延时/让出 CPU 通过 `MiniIotPort::delayMs()` / `MiniIotPort::yield()`，
   RTOS 下使用 `vTaskDelay()`，裸机下使用 `delay()/yield()`。
 
@@ -132,14 +141,14 @@ MiniIot.begin(pid, secret, nullptr, &myTransport);
 | 宏 | 默认值 | 说明 |
 | --- | --- | --- |
 | `MiniIot_ENABLE_WIFI` | ESP=1，其它=0 | 是否编译 WiFi 模块 |
-| `MiniIot_ENABLE_ETHERNET` | 0 | 是否编译 W5500 模块 |
-| `MiniIot_NETWORK_DEFAULT` | WiFi | `MiniIot_NET_WIFI` / `MiniIot_NET_ETHERNET` / `MiniIot_NET_CUSTOM` |
+| `MiniIot_ENABLE_ETHERNET` | STM32=1，其它=0 | 是否编译 W5500 模块（STM32 默认开） |
+| `MiniIot_NETWORK_DEFAULT` | WiFi（STM32=W5500） | `MiniIot_NET_WIFI` / `MiniIot_NET_ETHERNET` / `MiniIot_NET_CUSTOM` |
 | `MiniIot_ENABLE_MQTT` | 1 | 是否编译内置 MQTT 传输 |
 | `MiniIot_ENABLE_FS` | ESP=1 | 文件系统（保存 WiFi、AP、Admin 配置） |
 | `MiniIot_ENABLE_ADMIN` | 0 | 管理后台 |
 | `MiniIot_ENABLE_OTA` | ESP=1 | 固件升级 |
 | `MiniIot_ENABLE_AP` | 跟随 ADMIN | 管理后台热点 |
-| `MiniIot_RTOS` | 自动识别 | 1=FreeRTOS，0=裸机 |
+| `MiniIot_RTOS` | ESP32/STM32=1，ESP8266=0 | 1=FreeRTOS，0=裸机；STM32 裸机用 `MiniIot_FORCE_BAREMETAL 1` 关闭 |
 | `MiniIot_DEBUG` | 0 | 1=打开日志 |
 | `MiniIot_DEBUG_SERIAL` | `Serial` | 日志串口 |
 | `MiniIot_ETH_RESET_PIN` | 按平台 | W5500 复位引脚 |

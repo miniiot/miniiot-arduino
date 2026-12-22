@@ -20,7 +20,7 @@
 // 1. 版本信息
 // ===========================================================================
 #ifndef MiniIot_VERSION
-    #define MiniIot_VERSION "miniiot_v3.0.0_261220"
+    #define MiniIot_VERSION "miniiot_v3.0.1_261222"
 #endif
 
 #ifndef MiniIot_APP_VERSION
@@ -54,7 +54,8 @@
     #elif defined(MiniIot_FORCE_BAREMETAL)
         #define MiniIot_RTOS 0
     #elif defined(FREERTOS) || defined(configUSE_PREEMPTION) || defined(USE_FREERTOS) || \
-          defined(ARDUINO_ARCH_ESP32) || defined(ARDUINO_PORTENTA_H7_M7) || defined(ARDUINO_PORTENTA_H7_M4)
+          defined(MiniIot_PLATFORM_ESP32) || defined(MiniIot_PLATFORM_STM32) || \
+          defined(ARDUINO_PORTENTA_H7_M7) || defined(ARDUINO_PORTENTA_H7_M4)
         #define MiniIot_RTOS 1
     #else
         #define MiniIot_RTOS 0
@@ -75,8 +76,13 @@
 #endif
 
 // 4.2 W5500 以太网模块
+//   STM32 默认开启（W5500 是其常见网络方案），其他平台默认关闭
 #ifndef MiniIot_ENABLE_ETHERNET
-    #define MiniIot_ENABLE_ETHERNET 0
+    #if defined(MiniIot_PLATFORM_STM32)
+        #define MiniIot_ENABLE_ETHERNET 1
+    #else
+        #define MiniIot_ENABLE_ETHERNET 0
+    #endif
 #endif
 
 // 4.3 默认网络。与具体模块是否编译解耦：两个模块可同时编译，运行时可切换。

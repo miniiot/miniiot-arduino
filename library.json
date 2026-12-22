@@ -1,0 +1,46 @@
+{
+  "name": "MiniIot",
+  "version": "3.0.1",
+  "description": "将 ESP8266、ESP32、STM32 设备连接到 www.miniiot.top 物联网平台。网络(WiFi/W5500)与传输(MQTT/AT)均可插拔替换，兼容裸机与 FreeRTOS。",
+  "keywords": "iot, wifi, w5500, ethernet, mqtt, freertos, stm32, esp32, esp8266",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/miniiot/miniiot-arduino.git"
+  },
+  "authors": [
+    {
+      "name": "天才小坑Bee",
+      "email": "admin@dgwht.com",
+      "maintainer": true
+    }
+  ],
+  "license": "MIT",
+  "platforms": "espressif8266, espressif32, ststm32",
+  "frameworks": "arduino",
+  "dependencies": [
+    {
+      "owner": "bblanchon",
+      "name": "ArduinoJson",
+      "version": "^7.0.0"
+    },
+    {
+      "owner": "knolleary",
+      "name": "PubSubClient",
+      "version": "^2.8.0"
+    },
+    {
+      "name": "SPI"
+    },
+    {
+      "owner": "arduino-libraries",
+      "name": "Ethernet",
+      "version": "^2.0.0"
+    },
+    {
+      "owner": "stm32duino",
+      "name": "STM32duino FreeRTOS",
+      "version": "^10.3.3",
+      "platforms": "ststm32"
+    }
+  ]
+}
